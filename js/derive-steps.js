@@ -632,7 +632,7 @@ function seminar(f, final) {
   const names = (k) => [...new Set(used[k] || [])].join(', ');
   const steps = [
     { title: 'Přepis funkce', text: `Derivaci zapíšeme jako $f'(x)=(f)'$ a vyznačíme tak, co se bude derivovat.${rewritten ? ' Mocninu funkce zapíšeme se závorkou, aby bylo vidět, co se umocňuje.' : ''}`, board: plain(0, 0) },
-    { title: 'Použití pravidla', text: `Na každou značku derivace použijeme jedno pravidlo (${names(0) || 'vzorec'}) a derivaci zapíšeme dál.${chain ? " Složená funkce $h(x)=f(g(x))$: $h'(x)=f'(g(x))\cdot g'(x)$, tedy derivace vnější funkce $f$ v bodě $g(x)$ krát derivace vnitřní funkce $g$." : ''}`, board: plain(1, 1) },
+    { title: 'Použití pravidla', text: `Na každou značku derivace použijeme jedno pravidlo (${names(0) || 'vzorec'}) a derivaci zapíšeme dál.${chain ? " Složená funkce $h(x)=f(g(x))$: $h'(x)=f'(g(x))\\cdot g'(x)$, tedy derivace vnější funkce $f$ v bodě $g(x)$ krát derivace vnitřní funkce $g$." : ''}`, board: plain(1, 1) },
     { title: 'Dosazení derivací', text: "Zbývající derivace $(\dots)'$ dopočítáme stejným způsobem (vzorec nebo pravidlo), dokud na tabuli nezůstane žádná čárka.", board: plain(2, 98) },
     { title: 'Úprava výsledku', text: 'Vynásobíme a sloučíme: vynecháme násobení jedničkou a sčítání nuly, spojíme čísla a stejné činitele.', board: [...plain(99, 99), ...resultLines('=', finTex)] },
   ].filter((s) => s.board.length);

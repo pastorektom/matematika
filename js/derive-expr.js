@@ -171,13 +171,19 @@ function t1(n, o) {
     case 'neg': return { s: `-${tp(t0(n.a, o), 2)}`, p: 1 };
     case 'add': return addTex(n, o, false);
     case 'mul': {
-      const fs = flat(n, 'mul', o).map((c) => t0(c, o));
+      const items = flat(n, 'mul', o);
+      if (items.length > 1 && items[0].t === 'neg' && !(o.marks && o.marks.has(items[0]))) {
+        const rest = t0({ ...n, a: [items[0].a, ...items.slice(1)] }, o);
+        return { s: `-${tp(rest, 2)}`, p: 1 };
+      }
+      const fs = items.map((c) => t0(c, o));
       let s = '';
       fs.forEach((r, i) => {
-        const part = r.p < 2 ? `\\left(${r.s}\\right)` : r.s;
+        const wrapped = r.p < 2;
+        const part = wrapped ? `\\left(${r.s}\\right)` : r.s;
         if (i === 0) { s = part; return; }
         const prev = fs[i - 1];
-        const needDot = !n.imp || part.endsWith("'") || prev.s.endsWith("'") || /^[0-9]/.test(part) || part.startsWith('\\frac') || prev.bare || /^[0-9]$/.test(prev.s.slice(-1)) && /^[0-9]/.test(part);
+        const needDot = !n.imp || wrapped && r.s.startsWith('-') || part.endsWith("'") || prev.s.endsWith("'") || /^[0-9]/.test(part) || part.startsWith('\\frac') || prev.bare || /^[0-9]$/.test(prev.s.slice(-1)) && /^[0-9]/.test(part);
         s += `${needDot ? '\\cdot ' : /\\[a-zA-Z]+$/.test(prev.s) && /^[a-zA-Z]/.test(part) ? ' ' : ''}${part}`;
       });
       return { s, p: 2, bare: fs[fs.length - 1].bare };
